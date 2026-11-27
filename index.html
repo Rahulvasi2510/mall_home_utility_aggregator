@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7f2" />
+    <meta name="description" content="Book trusted local home and facility service professionals." />
+    <title>Handy — Local help, sorted.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" data-page="discover" aria-label="Handy home">
+        <span class="brand-mark">h<span>.</span></span>
+        <span>handy</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-page="discover">Find a pro</button>
+        <button class="nav-link" data-page="bookings">My bookings <span class="nav-count" id="booking-count">0</span></button>
+        <button class="nav-link" data-page="provider">Provider hub</button>
+        <button class="nav-link" data-page="admin">Admin</button>
+      </nav>
+      <div class="header-right">
+        <span class="location-pill"><span class="pin">⌖</span> <span id="header-location">Brooklyn, NY</span></span>
+        <button class="avatar" aria-label="Signed in as Alex Morgan">AM</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="page active" id="page-discover">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> GOOD HELP, RIGHT AROUND THE CORNER</p>
+            <h1>Small jobs.<br /><span>Big relief.</span></h1>
+            <p class="hero-description">The local pros you can count on, for the things you need done.</p>
+            <div class="trust-row"><span class="trust-avatars"><i>JM</i><i>AL</i><i>RK</i></span><span><strong>4.9/5</strong> from 2,400+ happy neighbors</span></div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="art-sun"></div><div class="art-window"><span></span><span></span><span></span><span></span></div>
+            <div class="art-plant"><i></i><i></i><i></i><b></b></div>
+            <div class="art-tool">✦</div>
+            <div class="art-note"><span class="note-check">✓</span><span><b>One less thing</b><small>on your to-do list</small></span></div>
+          </div>
+        </div>
+
+        <section class="search-panel" aria-label="Find a service">
+          <label class="search-field"><span class="field-icon">⌕</span><span class="field-label">What do you need?</span><input id="search-input" type="search" placeholder="Try “leaky faucet”" /></label>
+          <label class="search-field location-field"><span class="field-icon">⌖</span><span class="field-label">Your neighborhood</span><input id="location-input" type="text" value="Brooklyn, NY" /></label>
+          <button class="button button-dark search-button" id="search-button">Find a pro <span>→</span></button>
+        </section>
+
+        <section class="content-section category-section">
+          <div class="section-heading">
+            <div><p class="eyebrow">HOW CAN WE HELP?</p><h2>Pick your project</h2></div>
+            <button class="text-button" id="clear-category">View all services <span>→</span></button>
+          </div>
+          <div class="category-grid" id="category-grid"></div>
+        </section>
+
+        <section class="content-section providers-section">
+          <div class="section-heading">
+            <div><p class="eyebrow" id="providers-eyebrow">THE GOOD HANDS LIST</p><h2 id="providers-heading">Local pros, highly rated</h2></div>
+            <div class="results-meta"><span id="results-count"></span><select id="sort-select" aria-label="Sort providers"><option value="recommended">Recommended</option><option value="rating">Top rated</option><option value="price">Price: low to high</option></select></div>
+          </div>
+          <div class="filter-row">
+            <button class="filter-chip selected" data-filter="all">All pros</button>
+            <button class="filter-chip" data-filter="available">Available today</button>
+            <button class="filter-chip" data-filter="verified">Verified only <span>✓</span></button>
+          </div>
+          <div class="provider-grid" id="provider-grid"></div>
+          <div class="empty-state hidden" id="empty-providers"><div class="empty-icon">⌕</div><h3>No pros found just yet</h3><p>Try another service or adjust your search.</p><button class="button button-outline" id="reset-search">Clear filters</button></div>
+        </section>
+
+        <section class="neighbor-banner">
+          <div class="banner-icon">✳</div><div><p class="eyebrow">ARE YOU A LOCAL PRO?</p><h2>Good at what you do? Let's make it official.</h2><p>Build your profile, meet great customers, and grow your business.</p></div><button class="button button-light" data-action="join-provider">Join the Handy network <span>→</span></button>
+        </section>
+      </section>
+
+      <section class="page" id="page-bookings">
+        <div class="page-intro"><p class="eyebrow">YOUR HANDY DASHBOARD</p><h1>My bookings<span class="heading-period">.</span></h1><p>Keep an eye on what's coming up and what you've crossed off.</p></div>
+        <div class="stat-strip" id="booking-stats"></div>
+        <div class="section-heading booking-heading"><div><p class="eyebrow">YOUR SERVICE HISTORY</p><h2>All bookings</h2></div><select id="booking-filter" aria-label="Filter bookings"><option value="all">All bookings</option><option value="active">In progress</option><option value="completed">Completed</option></select></div>
+        <div class="booking-list" id="booking-list"></div>
+      </section>
+
+      <section class="page" id="page-provider">
+        <div class="page-intro provider-intro"><div><p class="eyebrow">THE PROVIDER HUB</p><h1>Your work, <span class="serif-accent">your way.</span></h1><p>Manage your requests and keep your business moving.</p></div><div class="provider-hub-controls"><label class="provider-select-label" for="provider-account">Demo provider profile</label><select id="provider-account" aria-label="Select demo provider profile"></select><button class="button button-dark" id="availability-toggle">● <span id="availability-label">Available for work</span></button></div></div>
+        <div class="stat-strip" id="provider-stats"></div>
+        <div class="section-heading booking-heading"><div><p class="eyebrow">YOUR WORKSPACE</p><h2>Service requests</h2></div><select id="provider-filter" aria-label="Filter service requests"><option value="all">All requests</option><option value="active">Needs attention</option><option value="completed">Completed</option></select></div>
+        <div class="booking-list" id="provider-job-list"></div>
+        <div class="provider-join-card"><div class="join-check">✓</div><div><strong>You're in good company.</strong><p>Handy pros are building trusted local businesses, one great job at a time.</p></div><span class="verified-label">✓ VERIFIED NETWORK</span></div>
+      </section>
+
+      <section class="page" id="page-admin">
+        <div class="page-intro"><p class="eyebrow">HANDY OPERATIONS</p><h1>Platform overview<span class="heading-period">.</span></h1><p>A quick look at the people and requests keeping the neighborhood running.</p></div>
+        <div class="stat-strip" id="admin-stats"></div>
+        <div class="admin-columns">
+          <section class="admin-card"><div class="admin-card-heading"><div><p class="eyebrow">PROVIDER NETWORK</p><h2>Verification queue</h2></div><span class="queue-count" id="queue-count">0 pending</span></div><div id="verification-list"></div></section>
+          <section class="admin-card"><div class="admin-card-heading"><div><p class="eyebrow">LIVE ACTIVITY</p><h2>Recent requests</h2></div></div><div id="admin-requests"></div></section>
+          <section class="admin-card admin-disputes"><div class="admin-card-heading"><div><p class="eyebrow">CUSTOMER SUPPORT</p><h2>Reported issues</h2></div><span class="queue-count" id="dispute-count">0 open</span></div><div id="dispute-list"></div></section>
+        </div>
+        <p class="demo-note">This is a demo admin view. Verification actions update locally in this browser.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer"><a class="brand footer-brand" href="#" data-page="discover"><span class="brand-mark">h<span>.</span></span><span>handy</span></a><span>Good help, right around the corner.</span><span>Made for the neighborhood <b>♥</b></span></footer>
+
+    <div class="modal-backdrop hidden" id="booking-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal">
+        <button class="modal-close" id="modal-close" aria-label="Close dialog">×</button>
+        <div id="modal-content"></div>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
